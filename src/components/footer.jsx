@@ -12,7 +12,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} DafaWnh Creatives. All rights reserved.</p>
           <p>Designed with purpose. Built with precision.</p>
           <Link
-            to="/contact"
+            to="/services"
             className="inline-flex items-center gap-2 text-sm font-semibold hover:text-red-500"
           >
             Start a conversation <ArrowUpRight size={17} />
