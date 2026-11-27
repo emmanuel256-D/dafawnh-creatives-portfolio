@@ -2,13 +2,12 @@
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
-import logo from '../../public/images/logo.png'
+
 const navigation = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
   { name: "Projects", path: "/projects" },
   { name: "Services", path: "/services" },
-  
 ];
 
 export default function Navbar() {
@@ -18,7 +17,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-neutral-200 bg-[#FAFAFA]/95 backdrop-blur">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 lg:px-10">
 
-        <Link to="/" className="flex items-center">
+        <Link
+          to="/"
+          onClick={() => setMenuOpen(false)}
+          className="flex items-center"
+        >
           <img
             src="/images/logo.png"
             alt="Dafawnh Creatives"
@@ -44,16 +47,18 @@ export default function Navbar() {
           ))}
         </div>
 
-       <Link
-  to="/services"
-  state={{ openContact: true }}
-  onClick={() => setMenuOpen(false)}
-  className="flex items-center gap-2 font-semibold"
->
-  Let's talk <ArrowUpRight size={16} />
-</Link>
+        <Link
+          to="/services"
+          state={{ openContact: true }}
+          onClick={() => setMenuOpen(false)}
+          className="hidden items-center gap-2 font-semibold md:flex"
+        >
+          Let's talk
+          <ArrowUpRight size={16} />
+        </Link>
 
         <button
+          type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
@@ -73,20 +78,25 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   `text-base ${
-                    isActive ? "font-semibold text-red-500" : "text-gray-700"
+                    isActive
+                      ? "font-semibold text-red-500"
+                      : "text-gray-700"
                   }`
                 }
               >
                 {item.name}
               </NavLink>
             ))}
-           <Link
-  to="/services"
-  state={{ openContact: true }}
-  className="hidden items-center gap-2 bg-[#0A0A0A] px-5 py-3 text-sm font-medium text-white transition hover:bg-red-500 md:flex"
->
-  Let's talk <ArrowUpRight size={16} />
-</Link>
+
+            <Link
+              to="/services"
+              state={{ openContact: true }}
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-between bg-[#0A0A0A] px-5 py-3 text-sm font-medium text-white transition hover:bg-red-500"
+            >
+              Let's talk
+              <ArrowUpRight size={16} />
+            </Link>
           </div>
         </div>
       )}
